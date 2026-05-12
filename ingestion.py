@@ -25,12 +25,12 @@ text_splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
 
 doc_splits = text_splitter.split_documents(docs_list)
 
-# vector_store = Chroma.from_documents(
-#     documents=doc_splits,
-#     collection_name="rag-chroma",
-#     embedding=OllamaEmbeddings(model=EMBEDDINGS_MODEL),
-#     persist_directory="./.chroma"
-# )
+vector_store = Chroma.from_documents(
+    documents=doc_splits,
+    collection_name="rag-chroma",
+    embedding=OllamaEmbeddings(model=EMBEDDINGS_MODEL),
+    persist_directory="./.chroma"
+)
 
 retriever = Chroma(
     collection_name="rag-chroma",

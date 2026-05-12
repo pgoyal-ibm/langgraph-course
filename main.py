@@ -5,7 +5,7 @@ load_dotenv()
 from graph.graph import app
 
 if __name__ == "__main__":
-    print("Hello Advanced RAG!")
+    print("Hello Self RAG!")
 
     output = app.invoke(
         input={
